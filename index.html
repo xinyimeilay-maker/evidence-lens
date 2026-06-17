@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evidence Lens</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Evidence Lens">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Evidence Lens</p>
+            <h1>文本依据卡片工具</h1>
+          </div>
+          <button class="ghost-button" id="loadSample" type="button">载入示例</button>
+        </header>
+
+        <section class="input-panel" aria-label="输入原文">
+          <label for="sourceText">原文</label>
+          <textarea id="sourceText" spellcheck="false" placeholder="粘贴需要分析的原文。工具只会统计、切分和引用这段文本，不会补写原文没有说明的内容。"></textarea>
+          <div class="toolbar">
+            <button id="analyzeText" type="button">分析文本</button>
+            <button class="ghost-button" id="clearAll" type="button">清空</button>
+          </div>
+        </section>
+
+        <section class="dashboard" aria-label="文本概览">
+          <article class="metric">
+            <span>字数</span>
+            <strong id="charCount">0</strong>
+          </article>
+          <article class="metric">
+            <span>句数</span>
+            <strong id="sentenceCount">0</strong>
+          </article>
+          <article class="metric">
+            <span>最长句</span>
+            <strong id="longestSentence">0</strong>
+          </article>
+          <article class="metric">
+            <span>证据卡</span>
+            <strong id="cardCount">0</strong>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <section class="panel" aria-label="句读节奏">
+            <div class="panel-heading">
+              <h2>句读节奏</h2>
+              <p>按句长生成节奏条，点击句子可加入证据卡。</p>
+            </div>
+            <div class="rhythm-chart" id="rhythmChart"></div>
+            <ol class="sentence-list" id="sentenceList"></ol>
+          </section>
+
+          <section class="panel" aria-label="证据卡片">
+            <div class="panel-heading">
+              <h2>证据卡片</h2>
+              <p>每张卡片都保留原句编号，便于回到依据。</p>
+            </div>
+            <form class="card-editor" id="cardEditor">
+              <label for="selectedSentence">已选原句</label>
+              <textarea id="selectedSentence" readonly placeholder="从左侧选择一句原文"></textarea>
+              <div class="form-row">
+                <label for="cardTag">标记</label>
+                <select id="cardTag">
+                  <option value="概念">概念</option>
+                  <option value="意象">意象</option>
+                  <option value="修辞">修辞</option>
+                  <option value="问题">问题</option>
+                  <option value="待核">待核</option>
+                </select>
+              </div>
+              <label for="cardNote">说明</label>
+              <textarea id="cardNote" placeholder="只写原句可以直接支持的说明；不能判断时写“不足以判断”。"></textarea>
+              <button id="addCard" type="submit">加入证据卡</button>
+            </form>
+            <div class="card-list" id="cardList"></div>
+          </section>
+        </section>
+
+        <section class="panel draft-panel" aria-label="生成审慎表述">
+          <div class="panel-heading">
+            <h2>审慎表述</h2>
+            <p>根据证据卡生成可追溯草稿，不自动添加外部信息。</p>
+          </div>
+          <div class="toolbar">
+            <button id="buildDraft" type="button">生成表述</button>
+            <button class="ghost-button" id="copyDraft" type="button">复制</button>
+          </div>
+          <textarea id="draftOutput" readonly placeholder="生成结果会显示在这里"></textarea>
+        </section>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

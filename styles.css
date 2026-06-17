@@ -1,0 +1,417 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f1ea;
+  --surface: #fffdf8;
+  --surface-strong: #fff8e8;
+  --ink: #25211c;
+  --muted: #756c60;
+  --line: #ded4c5;
+  --accent: #2f6f68;
+  --accent-strong: #1f514d;
+  --warm: #ad6a36;
+  --danger: #8e3f38;
+  --shadow: 0 18px 45px rgba(61, 47, 34, 0.12);
+  font-family:
+    Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(120deg, rgba(47, 111, 104, 0.13), transparent 38%),
+    linear-gradient(320deg, rgba(173, 106, 54, 0.12), transparent 42%),
+    var(--bg);
+  color: var(--ink);
+}
+
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    background 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+button:hover {
+  background: var(--accent-strong);
+  box-shadow: 0 8px 22px rgba(47, 111, 104, 0.22);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+.ghost-button {
+  background: transparent;
+  color: var(--accent-strong);
+  border: 1px solid var(--line);
+}
+
+.ghost-button:hover {
+  background: var(--surface-strong);
+  color: var(--accent-strong);
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.workspace {
+  display: grid;
+  gap: 18px;
+}
+
+.topbar,
+.input-panel,
+.panel,
+.metric {
+  background: rgba(255, 253, 248, 0.88);
+  border: 1px solid rgba(222, 212, 197, 0.85);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px;
+  border-radius: 8px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--warm);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin-bottom: 6px;
+  font-size: 18px;
+}
+
+.input-panel,
+.panel {
+  border-radius: 8px;
+  padding: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+textarea,
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffefa;
+  color: var(--ink);
+  outline: none;
+}
+
+textarea {
+  min-height: 136px;
+  padding: 14px;
+  line-height: 1.75;
+  resize: vertical;
+}
+
+textarea:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(47, 111, 104, 0.12);
+}
+
+select {
+  min-height: 42px;
+  padding: 0 12px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.metric {
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.metric span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 28px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(330px, 0.88fr);
+  gap: 18px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.panel-heading p {
+  max-width: 340px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.rhythm-chart {
+  display: grid;
+  grid-auto-rows: 18px;
+  gap: 7px;
+  min-height: 42px;
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: rgba(255, 248, 232, 0.54);
+}
+
+.rhythm-row {
+  display: grid;
+  grid-template-columns: 48px 1fr 40px;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rhythm-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--warm));
+}
+
+.sentence-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sentence-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffefa;
+  cursor: pointer;
+}
+
+.sentence-item:hover,
+.sentence-item.active {
+  border-color: var(--accent);
+  box-shadow: 0 8px 22px rgba(47, 111, 104, 0.13);
+}
+
+.sentence-meta {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.sentence-text {
+  line-height: 1.75;
+}
+
+.card-editor {
+  display: grid;
+  gap: 12px;
+}
+
+.card-editor textarea {
+  min-height: 92px;
+}
+
+.form-row {
+  display: grid;
+  gap: 8px;
+}
+
+.card-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.evidence-card {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px;
+  background: #fffefa;
+}
+
+.evidence-card[data-tag="待核"] {
+  border-left-color: var(--danger);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(47, 111, 104, 0.1);
+  color: var(--accent-strong);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.remove-card {
+  padding: 4px 8px;
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid rgba(142, 63, 56, 0.24);
+  font-size: 12px;
+}
+
+.remove-card:hover {
+  background: rgba(142, 63, 56, 0.08);
+  box-shadow: none;
+}
+
+.quote,
+.note {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.quote {
+  color: var(--muted);
+}
+
+.note {
+  margin-top: 8px;
+}
+
+.draft-panel textarea {
+  min-height: 190px;
+  margin-top: 12px;
+}
+
+.empty-state {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .content-grid,
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar,
+  .panel-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .panel-heading p {
+    max-width: none;
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    width: min(100% - 20px, 1180px);
+    padding-top: 12px;
+  }
+
+  .topbar,
+  .input-panel,
+  .panel {
+    padding: 14px;
+  }
+
+  .sentence-item {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    width: 100%;
+  }
+}
